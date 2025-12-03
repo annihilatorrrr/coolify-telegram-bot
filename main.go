@@ -39,10 +39,13 @@ func main() {
 		Build()
 
 	client, err := tg.NewClient(cfg)
+
 	if err != nil {
 		log.Fatalf("❌ Failed to create client: %v", err)
 	}
+	client.LogColor(true)
 	_, err = client.Conn()
+
 	if err != nil {
 		log.Fatalf("❌ Failed to connect to Telegram: %v", err)
 	}
